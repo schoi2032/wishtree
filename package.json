@@ -6,6 +6,7 @@
   "scripts": {
     "configure": "node scripts/configure.mjs",
     "start": "node scripts/serve.mjs",
-    "check": "node --check app.js && node --check scripts/configure.mjs && node --check scripts/serve.mjs"
+    "check": "node --check app.js && node --check scripts/configure.mjs && node --check scripts/serve.mjs",
+    "test": "node --test scripts/supabase-config.test.mjs"
   }
 }

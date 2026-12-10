@@ -1,11 +1,17 @@
 import { createInterface } from 'node:readline/promises';
 import { writeFile } from 'node:fs/promises';
+import { normalizeSupabaseUrl } from './supabase-config.mjs';
 const prompt = createInterface({ input: process.stdin, output: process.stdout });
 try {
-  const supabaseUrl = (await prompt.question('Supabase project URL: ')).trim().replace(/\/$/, '');
+  console.log('Copy the Project URL from your Supabase project’s Connect dialog.');
+  console.log('Example format: https://abcdefghijklmnopqrst.supabase.co');
+  let supabaseUrl;
+  while (!supabaseUrl) {
+    const input = await prompt.question('Supabase project URL: ');
+    try { supabaseUrl = normalizeSupabaseUrl(input); }
+    catch (error) { console.log(error.message + '\nPlease try again.'); }
+  }
   const supabaseKey = (await prompt.question('Supabase publishable key (or legacy anon key): ')).trim();
-  const url = new URL(supabaseUrl);
-  if (url.protocol !== 'https:' || !url.hostname.endsWith('.supabase.co')) throw new Error('Use your https://PROJECT.supabase.co project URL.');
   let legacyAnon = false;
   try { legacyAnon = JSON.parse(Buffer.from(supabaseKey.split('.')[1], 'base64url').toString()).role === 'anon'; } catch {}
   if (!supabaseKey.startsWith('sb_publishable_') && !legacyAnon) throw new Error('Use a publishable key or an anon key. Secret and service-role keys are not allowed.');

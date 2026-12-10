@@ -27,7 +27,7 @@ For email confirmation and password resets for visitors outside your Supabase te
 
 ## 3. Connect the website
 
-Find your project URL in **Project Settings → Data API** (or the project's **Connect** dialog), and your **publishable key** in **Project Settings → API Keys**. A legacy **anon** key also works. These browser credentials are public and are protected by the SQL's Row Level Security. Never use a service-role or secret key.
+Open your project's **Connect** dialog and copy the **Project URL** and **publishable key**. You can also find keys in **Project Settings → API Keys**. A legacy **anon** key also works. These browser credentials are public and are protected by the SQL's Row Level Security. Never use a service-role or secret key.
 
 Run:
 
