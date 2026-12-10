@@ -1,2 +1,5 @@
-// These are public browser credentials. Never put a service-role or secret key here.
-window.WISHTREE_CONFIG = { supabaseUrl: '', supabaseKey: '' };
+// Public Supabase browser configuration. Protected by Row Level Security.
+window.WISHTREE_CONFIG = {
+  "supabaseUrl": "https://ornavvyhgncrgcbeglsk.supabase.co",
+  "supabaseKey": "sb_publishable_imUSY1fgClqU4OmmNVPMxA_Q5ZlKzcS"
+};
